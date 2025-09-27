@@ -1,0 +1,162 @@
+/* Основные стили */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+.container {
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Анимация для логотипа */
+@keyframes border-animation {
+    0% {
+        border-color: #6a11cb;
+    }
+    50% {
+        border-color: #2575fc;
+    }
+    100% {
+        border-color: #6a11cb;
+    }
+}
+
+.logo {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.logo img {
+    width: 150px;
+    border: 5px solid;
+    border-radius: 50%;
+    animation: border-animation 3s infinite;
+}
+
+/* Стили для навигации */
+nav {
+    display: flex;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 0;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Стили для секций */
+section {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+}
+
+/* Стили для анимаций секций */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+section {
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Стили для отзывов */
+.comments-section .comment {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 0;
+}
+
+.comment-sorting {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.comment-form {
+    margin-top: 20px;
+}
+
+.star-rating {
+    display: flex;
+    direction: rtl;
+}
+
+.star-rating input[type="radio"] {
+    display: none;
+}
+
+.star-rating label {
+    color: gold;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input[type="radio"]:checked ~ label {
+    color: darkorange;
+}
+
+/* Стили для раздела статистики */
+.stats-section {
+    text-align: center;
+}
+
+#rating-chart {
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.average-rating {
+    margin-top: 20px;
+    font-size: 24px;
+}
+
+/* Стили для счетчика посетителей */
+.visitor-counter {
+    text-align: center;
+    margin: 20px 0;
+    padding: 10px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f093fb, #f5576c);
+    animation: border-animation 5s infinite;
+}
+
+.visitor-counter span {
+    font-size: 24px;
+}
+
+/* Стили для формы контактов */
+.contact-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.contact-info div {
+    flex: 1;
+    margin: 0 10px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}

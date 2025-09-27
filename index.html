@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визитка - Ремонт компьютеров и телефонов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <!-- Логотип -->
+            <img src="logo.png" alt="Логотип">
+        </div>
+        <nav>
+            <a href="#services">Услуги</a>
+            <a href="#comments">Отзывы</a>
+            <a href="#stats">Статистика</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2>Наши услуги</h2>
+            <div class="service-item">
+                <h3>Ремонт компьютеров</h3>
+                <p>Профессиональный ремонт и обслуживание компьютеров и ноутбуков.</p>
+            </div>
+            <div class="service-item">
+                <h3>Ремонт телефонов</h3>
+                <p>Качественный ремонт мобильных телефонов любой сложности.</p>
+            </div>
+            <div class="service-item">
+                <h3>Настройка ПО</h3>
+                <p>Установка и настройка операционных систем и программного обеспечения.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="comments" class="comments-section">
+        <div class="container">
+            <h2>Отзывы и оценки</h2>
+            <div class="comment-sorting">
+                <label for="sort-comments">Сортировать:</label>
+                <select id="sort-comments">
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                    <option value="highest">Сначала высокие оценки</option>
+                    <option value="lowest">Сначала низкие оценки</option>
+                </select>
+            </div>
+            <div id="comments-container">
+                <!-- Здесь будут добавлены комментарии -->
+            </div>
+            <div id="show-more-comments" style="text-align: center; margin-top: 20px;">
+                <button>Показать больше комментариев</button>
+            </div>
+            <div class="comment-form">
+                <h4>Оставить отзыв</h4>
+                <div class="star-rating">
+                    <input type="radio" id="star10" name="rating" value="10"><label for="star10">★</label>
+                    <input type="radio" id="star9" name="rating" value="9"><label for="star9">★</label>
+                    <input type="radio" id="star8" name="rating" value="8"><label for="star8">★</label>
+                    <input type="radio" id="star7" name="rating" value="7"><label for="star7">★</label>
+                    <input type="radio" id="star6" name="rating" value="6"><label for="star6">★</label>
+                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                    <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+                </div>
+                <textarea id="comment-text" rows="4" placeholder="Ваш отзыв..."></textarea>
+                <input id="comment-author" type="text" placeholder="Ваше имя (обязательно)">
+                <input id="comment-email" type="email" placeholder="Ваш email (по желанию)">
+                <button id="submit-comment">Отправить отзыв</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <h3>Статистика оценок</h3>
+            <canvas id="rating-chart" class="rating-chart"></canvas>
+            <div class="average-rating">
+                <p>Средняя оценка: <span id="average-rating">0</span>/10</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="visitor-counter" class="visitor-counter">
+        <div class="container">
+            <h3>Счетчик посетителей</h3>
+            <p>Количество посетителей: <span id="visitor-count">0</span></p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Контактная информация</h2>
+            <div class="contact-info">
+                <div>
+                    <h4>Адрес</h4>
+                    <p>г. Москва, ул. Примерная, д. 10</p>
+                </div>
+                <div>
+                    <h4>Телефон</h4>
+                    <p>+7 (495) 123-45-67</p>
+                </div>
+                <div>
+                    <h4>Email</h4>
+                    <p>example@example.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Сортировка комментариев
+            const sortComments = document.getElementById('sort-comments');
+            const commentsContainer = document.getElementById('comments-container');
+            let comments = [];
+
+            function renderComments() {
+                commentsContainer.innerHTML = '';
+                comments.slice(0, 3).forEach(comment => {
+                    commentsContainer.appendChild(comment);
+                });
+
+                if (comments.length > 3) {
+                    document.getElementById('show-more-comments').style.display = 'block';
+                } else {
+                    document.getElementById('show-more-comments').style.display = 'none';
+                }
+            }
+
+            sortComments.addEventListener('change', () => {
+                if (sortComments.value === 'newest') {
+                    comments.sort((a, b) => new Date(b.dataset.date) - new Date(a.dataset.date));
+                } else if (sortComments.value === 'oldest') {
+                    comments.sort((a, b) => new Date(a.dataset.date) - new Date(b.dataset.date));
+                } else if (sortComments.value === 'highest') {
+                    comments.sort((a, b) => b.dataset.rating - a.dataset.rating);
+                } else if (sortComments.value === 'lowest') {
+                    comments.sort((a, b) => a.dataset.rating - b.dataset.rating);
+                }
+                renderComments();
+            });
+
+            // Добавление комментария
+            document.getElementById('submit-comment').addEventListener('click', () => {
+                const rating = document.querySelector('input[name="rating"]:checked').value;
+                const text = document.getElementById('comment-text').value;
+                const author = document.getElementById('comment-author').value;
+                const email = document.getElementById('comment-email').value;
+                const date = new Date().toLocaleString();
+
+                const comment = document.createElement('div');
+                comment.className = 'comment';
+                comment.dataset.rating = rating;
+                comment.dataset.date = date;
+                comment.innerHTML = `<p><strong>${author}</strong> (${date})</p>
+                                     <p>${text}</p>
+                                     <p>Оценка: ${rating}/10</p>`;
+                if (email) {
+                    comment.innerHTML += `<p>Email: ${email}</p>`;
+                }
+
+                comments.push(comment);
+                renderComments();
+                updateAverageRating();
+            });
+
+            // Показать больше комментариев
+            document.getElementById('show-more-comments').addEventListener('click', () => {
+                comments.forEach(comment => commentsContainer.appendChild(comment));
+                document.getElementById('show-more-comments').style.display = 'none';
+            });
+
+            // Обновление средней оценки
+            const ctx = document.getElementById('rating-chart').getContext('2d');
+            const ratingData = {
+                labels: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+                datasets: [{
+                    label: 'Количество оценок',
+                    data: Array(10).fill(0),
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 1
+                }]
+            };
+
+            const ratingChart = new Chart(ctx, {
+                type: 'bar',
+                data: ratingData,
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            function updateAverageRating() {
+                if (comments.length > 0) {
+                    const totalRating = comments.reduce((sum, comment) => sum + parseInt(comment.dataset.rating), 0);
+                    const averageRating = (totalRating / comments.length).toFixed(1);
+                    document.getElementById('average-rating').textContent = averageRating;
+
+                    const ratingsCount = Array(10).fill(0);
+                    comments.forEach(comment => {
+                        ratingsCount[comment.dataset.rating - 1]++;
+                    });
+                    ratingData.datasets[0].data = ratingsCount;
+                    ratingChart.update();
+                } else {
+                    document.getElementById('average-rating').textContent = '0';
+                }
+            }
+
+            // Инициализация счётчика посетителей
+            const visitorCountElement = document.getElementById('visitor-count');
+            const visitorCount = localStorage.getItem('visitorCount') || 0;
+            localStorage.setItem('visitorCount', parseInt(visitorCount) + 1);
+            visitorCountElement.textContent = localStorage.getItem('visitorCount');
+
+            // Наблюдатель за комментариями
+            const commentsObserver = new MutationObserver(updateAverageRating);
+            commentsObserver.observe(commentsContainer, { childList: true });
+
+            // Начальная сортировка и обновление средней оценки
+            sortComments.dispatchEvent(new Event('change'));
+            updateAverageRating();
+        });
+    </script>
+</body>
+</html>
